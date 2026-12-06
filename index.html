@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فلزات رنگین مهران شیرزاد</title>
+<style>
+  :root{
+    --copper:#b87333;
+    --copper-dark:#8a5524;
+    --copper-light:#e8b98a;
+    --bg:#ffffff;
+    --text:#2b2b2b;
+    --muted:#7a7a7a;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  body{
+    font-family:"Vazirmatn","Segoe UI",Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.8;
+  }
+
+  /* ===== هدر ===== */
+  header{
+    background:linear-gradient(135deg,#ffffff 0%,#fdf6ef 100%);
+    border-bottom:3px solid var(--copper);
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 4px 20px rgba(184,115,51,.08);
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+
+  .logo-icon{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    background:conic-gradient(var(--copper),var(--copper-light),var(--copper-dark),var(--copper));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:bold;
+    font-size:20px;
+    box-shadow:0 0 15px rgba(184,115,51,.4);
+  }
+
+  .logo h1{
+    font-size:20px;
+    color:var(--copper-dark);
+  }
+
+  .logo span{
+    display:block;
+    font-size:12px;
+    color:var(--muted);
+    font-weight:normal;
+  }
+
+  nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+    flex-wrap:wrap;
+  }
+
+  nav a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+    position:relative;
+    padding-bottom:4px;
+    transition:.3s;
+  }
+
+  nav a::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:0;
+    height:2px;
+    background:var(--copper);
+    transition:.3s;
+  }
+
+  nav a:hover{color:var(--copper-dark);}
+  nav a:hover::after{width:100%;}
+
+  /* ===== هیرو ===== */
+  .hero{
+    padding:80px 40px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 30%,rgba(232,185,138,.25),transparent 40%),
+      radial-gradient(circle at 80% 70%,rgba(184,115,51,.15),transparent 40%),
+      #ffffff;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-50px;left:-50px;
+    width:200px;height:200px;
+    border:2px solid var(--copper-light);
+    border-radius:50%;
+    opacity:.3;
+  }
+
+  .hero::after{
+    content:"";
+    position:absolute;
+    bottom:-60px;right:-60px;
+    width:260px;height:260px;
+    border:2px dashed var(--copper);
+    border-radius:50%;
+    opacity:.25;
+  }
+
+  .hero h2{
+    font-size:38px;
+    color:var(--copper-dark);
+    margin-bottom:15px;
+    position:relative;
+    z-index:1;
+  }
+
+  .hero h2 em{
+    font-style:normal;
+    color:var(--copper);
+  }
+
+  .hero p{
+    max-width:650px;
+    margin:0 auto 30px;
+    color:var(--muted);
+    font-size:17px;
+    position:relative;
+    z-index:1;
+  }
+
+  .btn{
+    display:inline-block;
+    padding:13px 38px;
+    background:linear-gradient(135deg,var(--copper),var(--copper-dark));
+    color:#fff;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:bold;
+    box-shadow:0 8px 22px rgba(184,115,51,.35);
+    transition:.3s;
+    position:relative;
+    z-index:1;
+  }
+
+  .btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(184,115,51,.5);
+  }
+
+  /* ===== بخش‌ها ===== */
+  section{
+    padding:70px 40px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  .section-title{
+    text-align:center;
+    margin-bottom:45px;
+  }
+
+  .section-title h3{
+    font-size:28px;
+    color:var(--copper-dark);
+    display:inline-block;
+    position:relative;
+    padding-bottom:12px;
+  }
+
+  .section-title h3::after{
+    content:"";
+    position:absolute;
+    bottom:0;
+    right:50%;
+    transform:translateX(50%);
+    width:70px;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--copper),transparent);
+    border-radius:2px;
+  }
+
+  .section-title p{
+    color:var(--muted);
+    margin-top:10px;
+    font-size:15px;
+  }
+
+  /* ===== قیمت‌ها ===== */
+  .filters{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:35px;
+    flex-wrap:wrap;
+  }
+
+  .filter-btn{
+    padding:9px 22px;
+    border:1.5px solid var(--copper-light);
+    background:#fff;
+    color:var(--copper-dark);
+    border-radius:30px;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:14px;
+    transition:.3s;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active{
+    background:var(--copper);
+    color:#fff;
+    border-color:var(--copper);
+    box-shadow:0 6px 16px rgba(184,115,51,.3);
+  }
+
+  .price-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:22px;
+  }
+
+  .price-card{
+    background:#fff;
+    border:1px solid #f0e5d8;
+    border-radius:18px;
+    padding:26px 22px;
+    position:relative;
+    overflow:hidden;
+    transition:.35s;
+    box-shadow:0 6px 18px rgba(184,115,51,.06);
+  }
+
+  .price-card::before{
+    content:"";
+    position:absolute;
+    top:0;right:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,var(--copper-dark),var(--copper-light));
+  }
+
+  .price-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 32px rgba(184,115,51,.18);
+    border-color:var(--copper-light);
+  }
+
+  .price-card h4{
+    font-size:18px;
+    color:var(--copper-dark);
+    margin-bottom:8px;
+  }
+
+  .price-card .type{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:15px;
+    display:inline-block;
+    background:#fdf6ef;
+    padding:3px 12px;
+    border-radius:20px;
+  }
+
+  .price-card .price{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--copper);
+    margin-bottom:5px;
+  }
+
+  .price-card .unit{
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:15px;
+  }
+
+  .price-card .change{
+    font-size:13px;
+    font-weight:bold;
+  }
+
+  .up{color:#2e9e5b;}
+  .down{color:#d9534f;}
+
+  /* ===== نحوه کار ===== */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    counter-reset:step;
+  }
+
+  .step{
+    background:#fff;
+    border:1px solid #f0e5d8;
+    border-radius:18px;
+    padding:35px 22px 25px;
+    text-align:center;
+    position:relative;
+    transition:.35s;
+  }
+
+  .step:hover{
+    border-color:var(--copper);
+    box-shadow:0 14px 30px rgba(184,115,51,.15);
+    transform:translateY(-5px);
+  }
+
+  .step::before{
+    counter-increment:step;
+    content:counter(step);
+    position:absolute;
+    top:-22px;
+    right:50%;
+    transform:translateX(50%);
+    width:44px;
+    height:44px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--copper),var(--copper-dark));
+    color:#fff;
+    font-weight:bold;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 16px rgba(184,115,51,.35);
+  }
+
+  .step h4{
+    color:var(--copper-dark);
+    margin-bottom:10px;
+    font-size:17px;
+  }
+
+  .step p{
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* ===== خواص ===== */
+  .props{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+  }
+
+  .prop{
+    background:linear-gradient(160deg,#fffdfb,#fdf6ef);
+    border-right:4px solid var(--copper);
+    border-radius:14px;
+    padding:24px 22px;
+    transition:.3s;
+  }
+
+  .prop:hover{
+    background:linear-gradient(160deg,#fdf6ef,#f8ebdd);
+    transform:translateX(-5px);
+  }
+
+  .prop h4{
+    color:var(--copper-dark);
+    margin-bottom:8px;
+    font-size:17px;
+  }
+
+  .prop p{
+    color:var(--muted);
+    font-size:14px;
+  }
+
+  /* ===== تماس ===== */
+  .contact-box{
+    background:linear-gradient(135deg,#2b2b2b,#3d2f24);
+    border-radius:22px;
+    padding:50px 35px;
+    text-align:center;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .contact-box::before{
+    content:"";
+    position:absolute;
+    top:-80px;left:-80px;
+    width:240px;height:240px;
+    border:2px solid var(--copper);
+    border-radius:50%;
+    opacity:.3;
+  }
+
+  .contact-box h3{
+    color:var(--copper-light);
+    font-size:26px;
+    margin-bottom:10px;
+    position:relative;
+  }
+
+  .contact-box p{
+    color:#cfcfcf;
+    margin-bottom:25px;
+    position:relative;
+  }
+
+  .contact-info{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    position:relative;
+  }
+
+  .contact-info div{
+    font-size:15px;
+  }
+
+  .contact-info strong{
+    display:block;
+    color:var(--copper-light);
+    font-size:13px;
+    margin-bottom:4px;
+  }
+
+  /* ===== فوتر ===== */
+  footer{
+    text-align:center;
+    padding:25px;
+    background:#fdf6ef;
+    color:var(--muted);
+    font-size:13px;
+    border-top:1px solid #f0e5d8;
+  }
+
+  footer span{color:var(--copper-dark);font-weight:bold;}
+
+  @media(max-width:700px){
+    header{flex-direction:column;text-align:center;}
+    nav ul{justify-content:center;}
+    .hero h2{font-size:26px;}
+    section{padding:50px 20px;}
+    .hero{padding:60px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- هدر -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">Cu</div>
+    <h1>فلزات رنگین مهران شیرزاد<span>خرید، فروش و مشاوره تخصصی فلزات رنگین</span></h1>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#prices">قیمت‌ها</a></li>
+      <li><a href="#how">نحوه کار</a></li>
+      <li><a href="#props">خواص فلزات</a></li>
+      <li><a href="#contact">تماس</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- هیرو -->
+<div class="hero">
+  <h2>بازار تخصصی <em>فلزات رنگین</em></h2>
+  <p>مس، برنج، برنز، آلومینیوم و روی با بهترین کیفیت و قیمت روز بازار. همراه با مشاوره تخصصی و خدمات خرید و فروش مطمئن.</p>
+  <a href="#prices" class="btn">مشاهده قیمت‌ها</a>
+</div>
+
+<!-- قیمت‌ها -->
+<section id="prices">
+  <div class="section-title">
+    <h3>قیمت روز فلزات رنگین</h3>
+    <p>قیمت‌ها بر اساس کیلوگرم و به‌روزرسانی روزانه</p>
+  </div>
+
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all">همه</button>
+    <button class="filter-btn" data-filter="copper">مس</button>
+    <button class="filter-btn" data-filter="brass">برنج</button>
+    <button class="filter-btn" data-filter="bronze">برنز</button>
+    <button class="filter-btn" data-filter="aluminum">آلومینیوم</button>
+    <button class="filter-btn" data-filter="zinc">روی</button>
+  </div>
+
+  <div class="price-grid" id="priceGrid">
+
+    <div class="price-card" data-type="copper">
+      <h4>مس کابل</h4>
+      <span class="type">مس</span>
+      <div class="price">۴۸۵,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change up">▲ ۱.۲٪ افزایش</div>
+    </div>
+
+    <div class="price-card" data-type="copper">
+      <h4>مس لخت</h4>
+      <span class="type">مس</span>
+      <div class="price">۴۶۲,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change down">▼ ۰.۵٪ کاهش</div>
+    </div>
+
+    <div class="price-card" data-type="brass">
+      <h4>برنج زرد</h4>
+      <span class="type">برنج</span>
+      <div class="price">۳۹۸,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change up">▲ ۰.۸٪ افزایش</div>
+    </div>
+
+    <div class="price-card" data-type="brass">
+      <h4>برنج قرمز</h4>
+      <span class="type">برنج</span>
+      <div class="price">۴۲۵,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change up">▲ ۱.۰٪ افزایش</div>
+    </div>
+
+    <div class="price-card" data-type="bronze">
+      <h4>برنز</h4>
+      <span class="type">برنز</span>
+      <div class="price">۵۱۰,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change down">▼ ۰.۳٪ کاهش</div>
+    </div>
+
+    <div class="price-card" data-type="aluminum">
+      <h4>آلومینیوم</h4>
+      <span class="type">آلومینیوم</span>
+      <div class="price">۱۸۵,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change up">▲ ۲.۱٪ افزایش</div>
+    </div>
+
+    <div class="price-card" data-type="aluminum">
+      <h4>آلومینیوم آلیاژی</h4>
+      <span class="type">آلومینیوم</span>
+      <div class="price">۲۰۲,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change up">▲ ۱.۵٪ افزایش</div>
+    </div>
+
+    <div class="price-card" data-type="zinc">
+      <h4>روی</h4>
+      <span class="type">روی</span>
+      <div class="price">۲۴۸,۰۰۰ تومان</div>
+      <div class="unit">به ازای هر کیلوگرم</div>
+      <div class="change down">▼ ۰.۷٪ کاهش</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- نحوه کار -->
+<section id="how" style="background:#fdf6ef;border-radius:22px;margin:0 auto;max-width:1200px;">
+  <div class="section-title">
+    <h3>شرکت ما چگونه کار می‌کند؟</h3>
+    <p>فرآیند خرید و فروش در فلزات رنگین مهران شیرزاد</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <h4>تماس و مشاوره</h4>
+      <p>با کارشناسان ما تماس بگیرید تا بهترین گزینه برای خرید یا فروش را انتخاب کنید.</p>
+    </div>
+    <div class="step">
+      <h4>ارائه قیمت</h4>
+      <p>بر اساس نرخ روز بازار و نوع فلز، قیمت دقیق و شفاف به شما اعلام می‌شود.</p>
+    </div>
+    <div class="step">
+      <h4>بازرسی و توزین</h4>
+      <p>فلزات با دستگاه‌های دقیق توزین و از نظر کیفیت بازرسی می‌شوند.</p>
+    </div>
+    <div class="step">
+      <h4>تسویه و تحویل</h4>
+      <p>پس از توافق نهایی، تسویه سریع و امن انجام شده و تحویل صورت می‌گیرد.</p>
+    </div>
+  </div>
+</section>
+
+<!-- خواص -->
+<section id="props">
+  <div class="section-title">
+    <h3>خواص فلزات رنگین</h3>
+    <p>با ویژگی‌های مهم هر فلز آشنا شوید</p>
+  </div>
+
+  <div class="props">
+    <div class="prop">
+      <h4>مس</h4>
+      <p>هدایت الکتریکی و حرارتی بسیار بالا، مقاومت به خوردگی و شکل‌پذیری عالی. پرکاربرد در سیم و کابل و صنایع الکترونیک.</p>
+    </div>
+    <div class="prop">
+      <h4>برنج</h4>
+      <p>آلیاژ مس و روی، با ظاهری زیبا و مقاومت بالا به خوردگی. مناسب برای اتصالات، شیرآلات و صنایع تزئینی.</p>
+    </div>
+    <div class="prop">
+      <h4>برنز</h4>
+      <p>آلیاژ مس و قلع، با سختی و مقاومت سایشی بالا. ایده‌آل برای بلبرینگ، قطعات صنعتی و مجسمه‌سازی.</p>
+    </div>
+    <div class="prop">
+      <h4>آلومینیوم</h4>
+      <p>سبک، مقاوم به خوردگی و قابل بازیافت. کاربرد گسترده در خودروسازی، بسته‌بندی و ساختمان.</p>
+    </div>
+    <div class="prop">
+      <h4>روی</h4>
+      <p>مقاوم در برابر خوردگی و مناسب برای گالوانیزه کردن. در پوشش‌دهی فولاد و ساخت آلیاژها استفاده می‌شود.</p>
+    </div>
+  </div>
+</section>
+
+<!-- تماس -->
+<section id="contact">
+  <div class="contact-box">
+    <h3>با ما در تماس باشید</h3>
+    <p>برای دریافت مشاوره، استعلام قیمت و ثبت سفارش با ما تماس بگیرید.</p>
+    <div class="contact-info">
+      <div><strong>تلفن</strong>۰۲۱-۱۲۳۴۵۶۷۸</div>
+      <div><strong>همراه</strong>۰۹۱۲۳۴۵۶۷۸۹</div>
+      <div><strong>آدرس</strong>تهران، بازار فلزات</div>
+      <div><strong>ایمیل</strong>info@mehran-sheyzad.ir</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © ۱۴۰۴ <span>فلزات رنگین مهران شیرزاد</span> — تمامی حقوق محفوظ است.
+</footer>
+
+<script>
+  // فیلتر قیمت‌ها
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.price-card');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.type === filter) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
